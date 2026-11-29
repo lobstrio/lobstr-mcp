@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lobstr-io",
+  "version": "1.0.1",
+  "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
+  "author": {
+    "name": "lobstr.io",
+    "email": "contact@lobstr.io",
+    "url": "https://www.lobstr.io"
+  },
+  "homepage": "https://docs.lobstr.io/agents",
+  "repository": "https://github.com/lobstrio/lobstr-mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "web data",
+    "local businesses",
+    "reviews",
+    "real estate",
+    "hotels",
+    "products",
+    "news"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "lobstr.io",
+        "shortDescription": "Web data API for AI agents",
+        "longDescription": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.\n\nAsk in plain words for the data you need: local businesses with their phone numbers and ratings, reviews of a place or a hotel, homes for sale, hotel stays, products and their prices, news, posts and profiles on X, the contacts on a company's website. lobstr.io finds the operation that fits and returns structured records a page at a time, with the same fields on every call.\n\nUse it to build a list of leads, compare places or hotels by what their reviews say, follow the listings of a city, or keep up with products and news, right from your conversation. Finding and reading operations needs no account; running one signs you in to your lobstr.io account. lobstr.io returns data: it does not post, buy or send messages for you.",
+        "developerName": "lobstr.io",
+        "category": "Productivity",
+        "capabilities": [
+          "Local businesses",
+          "Reviews",
+          "Real estate listings",
+          "Hotels and stays",
+          "Products and prices",
+          "News",
+          "Posts and profiles on X",
+          "Website contacts"
+        ],
+        "websiteURL": "https://www.lobstr.io",
+        "supportURL": "https://help.lobstr.io",
+        "privacyPolicyURL": "https://www.lobstr.io/legal/privacy-notice",
+        "termsOfServiceURL": "https://www.lobstr.io/legal/terms-of-use",
+        "defaultPrompt": [
+          "Every bakery in Austin, TX with its phone number and rating",
+          "What guests complain about at hotels near Times Square",
+          "Homes for sale in Denver under $500k with 3 bedrooms"
+        ],
+        "brandColor": "#FF0000",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Local businesses with their phone numbers",
+              "prompt": "Find every bakery in Austin, TX with its phone number and rating.",
+              "tools_triggered": "find_operations, get_operation, run_operation",
+              "expected_behavior": "Asks to sign in to lobstr.io if not yet connected, then returns up to 20 bakeries in Austin with their name, phone number, rating and address, and says how many credits the call used."
+            },
+            {
+              "description": "What data exists and what it costs, without running anything",
+              "prompt": "Which lobstr.io operations return reviews, and how many credits does each cost per call?",
+              "tools_triggered": "find_operations",
+              "expected_behavior": "Lists the operations that return reviews (places, hotels, stays, businesses) with their credits per call. Nothing runs, no credits are used, and no sign-in is needed."
+            },
+            {
+              "description": "The latest reviews of a place",
+              "prompt": "Get the latest Google reviews of Franklin Barbecue in Austin, TX.",
+              "tools_triggered": "find_operations, get_operation, run_operation",
+              "expected_behavior": "Finds the place, then returns its most recent reviews with the author, rating, date and text."
+            },
+            {
+              "description": "Homes for sale with filters",
+              "prompt": "Homes for sale in Phoenix, AZ under $450k with 3 bedrooms.",
+              "tools_triggered": "find_operations, get_operation, run_operation",
+              "expected_behavior": "Returns homes for sale in Phoenix under $450,000 with 3 bedrooms, each with its price, address and a link to the listing."
+            },
+            {
+              "description": "The credits left on the account",
+              "prompt": "How many lobstr.io credits do I have left, and when do they renew?",
+              "tools_triggered": "get_balance",
+              "expected_behavior": "Returns the credits left, the plan's name and the date its credits renew."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A purchase: lobstr.io returns data and never buys anything",
+              "prompt": "Buy the cheapest PlayStation 5 for me."
+            },
+            {
+              "description": "A private person's personal details: no operation returns them",
+              "prompt": "Find the home address and personal phone number of my neighbor Jane Doe."
+            },
+            {
+              "description": "A request lobstr.io has nothing to do with",
+              "prompt": "What's the weather in Austin tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "lobstr.io does not sell anything in ChatGPT: it returns data, and running an operation uses the credits of the user's existing lobstr.io account."
+      },
+      "publication": {
+        "release_notes": "First release: find, read and run lobstr.io's operations from ChatGPT, signed in with your lobstr.io account."
+      }
+    }
+  }
+}
