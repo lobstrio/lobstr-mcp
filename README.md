@@ -53,6 +53,20 @@ gemini extensions install https://github.com/lobstrio/lobstr-mcp
 
 <a href="https://vscode.dev/redirect/mcp/install?name=lobstr&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.lobstr.io%2Fv2%2Fmcp%22%7D"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/add-to-vscode-dark.png"><img src=".github/assets/add-to-vscode.png" alt="Add to VS Code" width="155"></picture></a>
 
+**Grok** (the plugin: you sign in to lobstr.io when Grok connects, no key to copy)
+
+```bash
+grok plugin install lobstrio/lobstr-mcp#grok-plugin --trust
+```
+
+Then `/mcps`, pick lobstr-io and press `i` to sign in.
+
+**Hermes Agent** (one command, and Hermes opens lobstr.io's sign-in)
+
+```bash
+hermes mcp add lobstr-io --url "https://api.lobstr.io/v2/mcp?login=1" --auth oauth
+```
+
 **Windsurf and any client that reads `mcpServers`**
 
 ```json
@@ -71,6 +85,8 @@ gemini extensions install https://github.com/lobstrio/lobstr-mcp
 ```text
 https://api.lobstr.io/v2/mcp
 ```
+
+A client that signs in only when it connects (Hermes, Grok): add `?login=1`, and lobstr.io asks for the sign-in at once.
 
 Or paste this to your agent:
 
