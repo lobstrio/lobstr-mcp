@@ -1,0 +1,16 @@
+{
+  "name": "lobstr-io",
+  "version": "2.0.4",
+  "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
+  "author": {
+    "name": "lobstr.io",
+    "url": "https://www.lobstr.io"
+  },
+  "repository": "https://github.com/lobstrio/lobstr-mcp",
+  "homepage": "https://docs.lobstr.io/agents",
+  "license": "Apache-2.0",
+  "keywords": [
+    "lobstr.io",
+    "lobstr io"
+  ]
+}
