@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66">
+  <!-- The lobstr.io mark (www.lobstr.io/images/favicon.svg): one open pincer, red, with the line and the
+       hard offset, white for a dark page. -->
+  <path fill="#FFFFFF" transform="translate(4 4)" d="M30 58 C14 58 4 46 4 31 C4 15 15 4 30 4 L36 4 L27 24 L52 12 C57 18 60 25 60 32 C60 47 47 58 30 58 Z"/>
+  <path fill="#FF0000" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" d="M30 58 C14 58 4 46 4 31 C4 15 15 4 30 4 L36 4 L27 24 L52 12 C57 18 60 25 60 32 C60 47 47 58 30 58 Z"/>
+</svg>
