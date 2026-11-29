@@ -10,7 +10,7 @@ The plugin connects Grok to lobstr.io's hosted MCP server, `https://api.lobstr.i
 grok plugin install lobstr-io --trust
 ```
 
-Finding and reading operations needs no account. The first time a call runs an operation, Grok opens a browser to sign in to lobstr.io (OAuth); no API key to paste. The free plan has 100 credits a month.
+Grok signs you in to lobstr.io when it connects (OAuth, in your browser): run `/mcps`, pick lobstr-io and authenticate. No API key to paste. The free plan has 100 credits a month.
 
 ## Tools
 
