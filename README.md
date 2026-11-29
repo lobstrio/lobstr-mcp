@@ -22,7 +22,7 @@
 
 ---
 
-The server is hosted: there is nothing to install. It lives at `https://api.lobstr.io/v2/mcp` and takes your API key, from the [app](https://app.lobstr.io/dashboard/api), with 100 free credits a month.
+The server is hosted: there is nothing to install. It lives at `https://api.lobstr.io/v2/mcp`: you sign in to lobstr.io when a tool needs your account, or send your API key, from the [app](https://app.lobstr.io/dashboard/api). The free plan has 100 credits a month.
 
 ## Connect
 
@@ -45,7 +45,15 @@ claude mcp add --transport http lobstr https://api.lobstr.io/v2/mcp \
 gemini extensions install https://github.com/lobstrio/lobstr-mcp
 ```
 
-**Cursor, Windsurf and any client that reads `mcpServers`**
+**Cursor** (one click: you sign in to lobstr.io when a tool needs your account)
+
+<a href="https://cursor.com/en/install-mcp?name=lobstr&config=eyJ1cmwiOiJodHRwczovL2FwaS5sb2JzdHIuaW8vdjIvbWNwIn0%3D"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/add-to-cursor-dark.png"><img src=".github/assets/add-to-cursor.png" alt="Add to Cursor" width="146"></picture></a>
+
+**VS Code** (one click, the same sign-in)
+
+<a href="https://vscode.dev/redirect/mcp/install?name=lobstr&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.lobstr.io%2Fv2%2Fmcp%22%7D"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/add-to-vscode-dark.png"><img src=".github/assets/add-to-vscode.png" alt="Add to VS Code" width="155"></picture></a>
+
+**Windsurf and any client that reads `mcpServers`**
 
 ```json
 {
@@ -55,23 +63,6 @@ gemini extensions install https://github.com/lobstrio/lobstr-mcp
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }
-}
-```
-
-**VS Code** (`.vscode/mcp.json`, the key asked once and kept secret)
-
-```json
-{
-  "servers": {
-    "lobstr": {
-      "type": "http",
-      "url": "https://api.lobstr.io/v2/mcp",
-      "headers": { "Authorization": "Bearer ${input:lobstr-api-key}" }
-    }
-  },
-  "inputs": [
-    { "id": "lobstr-api-key", "type": "promptString", "description": "lobstr.io API key", "password": true }
-  ]
 }
 ```
 
