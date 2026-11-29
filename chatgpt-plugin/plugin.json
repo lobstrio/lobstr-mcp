@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lobstr",
-  "version": "1.0.0",
+  "name": "lobstr-io",
+  "version": "1.0.1",
   "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
   "author": {
     "name": "lobstr.io",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "lobstr.io",
         "shortDescription": "Web data API for AI agents",
-        "longDescription": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.\n\nAsk in plain words for the data you need: local businesses with their phone numbers and ratings, reviews of a place or a hotel, homes for sale, hotel stays, products and their prices, news, posts and profiles on X, the contacts on a company's website. lobstr.io finds the operation that fits, says what it costs, and returns structured records a page at a time, with the same fields on every call.\n\nFinding and reading operations needs no account. Running one signs you in to lobstr.io and uses your account's credits; each answer says how many it used. lobstr.io returns data: it does not post, buy or send messages for you.",
+        "longDescription": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.\n\nAsk in plain words for the data you need: local businesses with their phone numbers and ratings, reviews of a place or a hotel, homes for sale, hotel stays, products and their prices, news, posts and profiles on X, the contacts on a company's website. lobstr.io finds the operation that fits and returns structured records a page at a time, with the same fields on every call.\n\nUse it to build a list of leads, compare places or hotels by what their reviews say, follow the listings of a city, or keep up with products and news, right from your conversation. Finding and reading operations needs no account; running one signs you in to your lobstr.io account. lobstr.io returns data: it does not post, buy or send messages for you.",
         "developerName": "lobstr.io",
         "category": "Productivity",
         "capabilities": [

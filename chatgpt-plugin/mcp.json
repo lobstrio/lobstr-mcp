@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "lobstr": {
+    "lobstr-io": {
       "type": "streamable-http",
       "url": "https://api.lobstr.io/v2/mcp",
       "extensions": {
