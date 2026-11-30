@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lobstr-io": {
+      "type": "http",
+      "url": "https://api.lobstr.io/v2/mcp?login=1"
+    }
+  }
+}
