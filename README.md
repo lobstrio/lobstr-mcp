@@ -75,6 +75,14 @@ In the Powers panel, **Add Custom Power**, then **Import power from a repository
 https://github.com/lobstrio/lobstr-mcp/tree/main/powers/lobstr-io
 ```
 
+**Antigravity** (the plugin: the five tools and a skill that uses them)
+
+```bash
+agy plugin install https://github.com/lobstrio/lobstr-mcp/tree/main/antigravity-plugin
+```
+
+Then `/mcp`, pick `lobstr-io_lobstr-io` and choose **Authenticate** to sign in.
+
 **Windsurf and any client that reads `mcpServers`**
 
 ```json

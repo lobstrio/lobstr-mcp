@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "lobstr-io": {
+      "serverUrl": "https://api.lobstr.io/v2/mcp"
+    }
+  }
+}
