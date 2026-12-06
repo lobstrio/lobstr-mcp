@@ -37,9 +37,9 @@ jobs:
               manifest = json.load(open(path))
               assert manifest["version"] == server["version"], (path, manifest["version"])
               assert manifest["mcpServers"]["lobstr"]["url"] == url, path
-          # The root .mcp.json (read by directories and by Claude Code in a clone) and Grok's ask for the sign-in
-          # at connection: server.json's endpoint plus ?login=1.
-          for path in (".mcp.json", "grok-plugin/.mcp.json"):
+          # The root .mcp.json (read by directories and by Claude Code in a clone), Grok's and Kiro's ask for the
+          # sign-in at connection: server.json's endpoint plus ?login=1.
+          for path in (".mcp.json", "grok-plugin/.mcp.json", "powers/lobstr-io/mcp.json"):
               assert json.load(open(path))["mcpServers"]["lobstr-io"]["url"] == url + "?login=1", path
           print("manifests ok:", server["version"])
           PY

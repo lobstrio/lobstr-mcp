@@ -67,6 +67,14 @@ Then `/mcps`, pick lobstr-io and press `i` to sign in.
 hermes mcp add lobstr-io --url "https://api.lobstr.io/v2/mcp?login=1" --auth oauth
 ```
 
+**Kiro** (the power: Kiro signs you in to lobstr.io when it connects)
+
+In the Powers panel, **Add Custom Power**, then **Import power from a repository URL**:
+
+```text
+https://github.com/lobstrio/lobstr-mcp/tree/main/powers/lobstr-io
+```
+
 **Windsurf and any client that reads `mcpServers`**
 
 ```json
@@ -86,7 +94,7 @@ hermes mcp add lobstr-io --url "https://api.lobstr.io/v2/mcp?login=1" --auth oau
 https://api.lobstr.io/v2/mcp
 ```
 
-A client that signs in only when it connects (Hermes, Grok): add `?login=1`, and lobstr.io asks for the sign-in at once.
+A client that signs in only when it connects (Hermes, Grok, Kiro, Raycast): add `?login=1`, and lobstr.io asks for the sign-in at once.
 
 Or paste this to your agent:
 
