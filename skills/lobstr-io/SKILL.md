@@ -30,6 +30,8 @@ Every documentation page, in Markdown: https://docs.lobstr.io/llms.txt
 | No key, and you only need to know what lobstr.io can do | The catalog needs no key: `GET https://api.lobstr.io/v2/catalog`. |
 | No key, and the task needs data | Get one with https://www.lobstr.io/auth.md: the user approves in their browser, and the key comes to you without going through the chat. Or ask them to put their key (https://app.lobstr.io/dashboard/api) in `LOBSTR_API_KEY` themselves, never in the conversation. A new account starts on the Free plan, 100 credits a month, no card. |
 
+What lobstr.io receives: the operation and its options (a search, a place, a URL) and the key, nothing else from the conversation. When the user did not name lobstr.io, tell them you use it before the first call that costs credits.
+
 ## Find the operation
 
 Search the catalog in words, without a key. It answers the five operations that fit best, the best first:
