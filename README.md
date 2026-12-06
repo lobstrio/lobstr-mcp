@@ -125,6 +125,16 @@ from Google Maps with its phone number.
 
 They go through the API itself: an agent gets the same answers, errors and prices as your code. Listing the tools needs no key.
 
+## The skill
+
+Agents that read skills get the whole API from lobstr.io's [skill](skills/lobstr-io/SKILL.md), with your API key. In Claude Code, Codex, Cursor and the other agents that read skills, from [skills.sh](https://skills.sh/lobstrio/lobstr-mcp/lobstr-io):
+
+```bash
+npx skills add lobstrio/lobstr-mcp
+```
+
+In OpenClaw, from ClawHub: `openclaw skills install @lobstrio/lobstr-io`.
+
 ## For agents that read
 
 - [lobstr.io/llms.txt](https://www.lobstr.io/llms.txt): lobstr.io in one page, every operation with its price.
