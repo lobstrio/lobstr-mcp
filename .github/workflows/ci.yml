@@ -41,6 +41,10 @@ jobs:
           # sign-in at connection: server.json's endpoint plus ?login=1.
           for path in (".mcp.json", "grok-plugin/.mcp.json", "powers/lobstr-io/mcp.json"):
               assert json.load(open(path))["mcpServers"]["lobstr-io"]["url"] == url + "?login=1", path
+          # Antigravity's takes the plain endpoint: it requires the metadata's resource to be the URL it calls
+          # (RFC 9728) and offers the sign-in itself.
+          path = "antigravity-plugin/mcp_config.json"
+          assert json.load(open(path))["mcpServers"]["lobstr-io"]["serverUrl"] == url, path
           print("manifests ok:", server["version"])
           PY
       - name: the hosted server lists its tools

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lobstr-io",
+  "displayName": "lobstr.io",
+  "version": "1.0.0",
+  "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "lobstr.io",
+    "email": "contact@lobstr.io",
+    "url": "https://www.lobstr.io"
+  },
+  "homepage": "https://docs.lobstr.io/agents",
+  "repository": "https://github.com/lobstrio/lobstr-mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "web data",
+    "local businesses",
+    "reviews",
+    "real estate",
+    "hotels",
+    "products",
+    "news",
+    "leads"
+  ],
+  "suggestedPrompts": [
+    "Every bakery in Austin, TX with its phone number and rating",
+    "What guests complain about at hotels near Times Square",
+    "Homes for sale in Denver under $500k with 3 bedrooms"
+  ]
+}
