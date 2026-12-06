@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lobstr-io",
+  "displayName": "lobstr.io",
+  "version": "1.0.0",
+  "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
+  "author": {
+    "name": "lobstr.io",
+    "url": "https://www.lobstr.io"
+  },
+  "homepage": "https://docs.lobstr.io/agents",
+  "repository": "https://github.com/lobstrio/lobstr-mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "lobstr.io",
+    "web data",
+    "local businesses",
+    "reviews",
+    "real estate",
+    "hotels",
+    "products",
+    "prices",
+    "news",
+    "leads"
+  ]
+}
