@@ -22,4 +22,4 @@ Kiro signs you in to lobstr.io when it connects (OAuth, in your browser). No API
 - `get_balance`: the credits left, and what one credit costs on your plan.
 - `send_feedback`: what went wrong or what you need, to lobstr.io's team.
 
-Docs: https://docs.lobstr.io/agents · Support: https://help.lobstr.io · License: Apache-2.0
+Docs: https://docs.lobstr.io/agents · Support: https://help.lobstr.io or contact@lobstr.io · Privacy: https://www.lobstr.io/legal/privacy-notice · License: Apache-2.0

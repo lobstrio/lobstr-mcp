@@ -6,6 +6,7 @@
   "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
   "author": {
     "name": "lobstr.io",
+    "email": "contact@lobstr.io",
     "url": "https://www.lobstr.io"
   },
   "homepage": "https://docs.lobstr.io/agents",
