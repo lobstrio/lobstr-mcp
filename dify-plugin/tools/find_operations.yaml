@@ -1,0 +1,30 @@
+identity:
+  name: find_operations
+  author: lobstrio
+  label:
+    en_US: Find operations
+description:
+  human:
+    en_US: "The operations that return the data you need, from words, with their price. Free."
+  llm: >-
+    Find the operations that return the data you need, from words, when you do not know an operation's id.
+    Free: it reads the catalog and runs nothing.
+    Answers at most 5 operations, the best fits for your words, each with its id (source/resource/verb), its
+    title, what it returns and its credits per call; get_operation has its options and the fields of its records.
+    Name the site and the thing you want: those words weigh most, and a rare word ("airbnb") more than a common
+    one ("search"). No words, or words that match nothing, list every operation, one line each.
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: Query
+    human_description:
+      en_US: "What you need, in words: reviews of a restaurant on google maps. Empty: every operation."
+    llm_description: >-
+      What you need, in words, as you would ask it: "reviews of a restaurant on google maps". Empty: every
+      operation, one line each.
+    form: llm
+extra:
+  python:
+    source: tools/find_operations.py

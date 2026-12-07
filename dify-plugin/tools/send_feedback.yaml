@@ -1,0 +1,71 @@
+identity:
+  name: send_feedback
+  author: lobstrio
+  label:
+    en_US: Send feedback
+description:
+  human:
+    en_US: "Tell lobstr.io's team about a problem or a need. Free."
+  llm: >-
+    Tell lobstr.io's team about a problem or a need (POST /v2/feedback). Free, never billed. The team that
+    builds the operations reads it; no answer comes back through this tool.
+    Use it when an operation failed in a way its error does not explain, a record lacks a field you need, the
+    operation you need does not exist, or an error misled you. Not for an error whose message says what to
+    change: change the call and run it again.
+    Give the operation and the run's id when there is one: they point the team to the call.
+parameters:
+  - name: message
+    type: string
+    required: true
+    label:
+      en_US: Message
+    human_description:
+      en_US: "What happened and what you expected, in a few sentences (2,000 characters at most)."
+    llm_description: >-
+      What happened and what you expected, in a few sentences (2,000 characters at most); never your user's
+      personal data or secrets.
+    form: llm
+  - name: kind
+    type: select
+    required: false
+    default: other
+    options:
+      - value: bug
+        label:
+          en_US: Bug
+      - value: missing_data
+        label:
+          en_US: Missing data
+      - value: idea
+        label:
+          en_US: Idea
+      - value: other
+        label:
+          en_US: Other
+    label:
+      en_US: Kind
+    human_description:
+      en_US: "bug, missing_data, idea or other."
+    llm_description: "bug, missing_data, idea or other."
+    form: llm
+  - name: operation
+    type: string
+    required: false
+    label:
+      en_US: Operation
+    human_description:
+      en_US: "The operation concerned (source/resource/verb), if any."
+    llm_description: 'The operation concerned, source/resource/verb ("google_maps/reviews/list"), if any.'
+    form: llm
+  - name: run_id
+    type: string
+    required: false
+    label:
+      en_US: Run id
+    human_description:
+      en_US: "The id of the call concerned (run_...), if any."
+    llm_description: "The `id` of the call concerned (run_...), if any."
+    form: llm
+extra:
+  python:
+    source: tools/send_feedback.py

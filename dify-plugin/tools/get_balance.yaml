@@ -1,0 +1,19 @@
+identity:
+  name: get_balance
+  author: lobstrio
+  label:
+    en_US: Get the balance
+description:
+  human:
+    en_US: "The credits your lobstr.io account can spend now, and its plan. Free."
+  llm: >-
+    The credits this connection's account can spend now, and its plan. Free.
+    Answers `credits` and `plan`: its name, credits_per_month, concurrent_calls (calls at a time), billing
+    period, price, credit_price, what one credit costs (null on the free plan, whose credits have no price), and
+    renews_at, when its credits come back (UTC).
+    Before a costly series of calls, or to say a cost in money: credits times credit_price; never guess a price.
+    Each run's own answer already has its `cost` and the `balance` after it.
+parameters: []
+extra:
+  python:
+    source: tools/get_balance.py

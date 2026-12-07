@@ -1,0 +1,9 @@
+# Left out of the .difypkg: what runs nowhere but on a developer's machine.
+.env
+.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.difypkg
+.gitignore
+.DS_Store

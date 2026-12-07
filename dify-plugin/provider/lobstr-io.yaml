@@ -1,0 +1,31 @@
+identity:
+  author: lobstrio
+  name: lobstr-io
+  label:
+    en_US: lobstr.io
+  description:
+    en_US: "Structured data from websites, one call per page: find the operation that fits, read its options and price, run it."
+  icon: icon.svg
+  tags:
+    - search
+    - business
+credentials_for_provider:
+  lobstr_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: lobstr.io API key
+    placeholder:
+      en_US: Your lobstr.io API key
+    help:
+      en_US: On lobstr.io, API & MCP. The free plan has 100 credits a month, no card.
+    url: https://app.lobstr.io/dashboard/api
+tools:
+  - tools/find_operations.yaml
+  - tools/get_operation.yaml
+  - tools/run_operation.yaml
+  - tools/get_balance.yaml
+  - tools/send_feedback.yaml
+extra:
+  python:
+    source: provider/lobstr-io.py

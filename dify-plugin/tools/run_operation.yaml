@@ -1,0 +1,66 @@
+identity:
+  name: run_operation
+  author: lobstrio
+  label:
+    en_US: Run an operation
+description:
+  human:
+    en_US: "Run one operation and get one page of its records as JSON. Costs the operation's credits."
+  llm: >-
+    Run one operation, by its id and options, and get one page of its records (POST /v2/run). Each call costs
+    the operation's credits; an empty page and a failed call are free.
+    Answers `results` (the records), `count`, `cost`, `balance` and `next`.
+    `fields`: only those you need. 20 places with every field are about 70,000 characters, more than you may
+    read in one answer; with four fields, a few thousand. Inside a list too: a question's 25 answers are
+    353,000 characters whole, 2,000 as answers[].score,answers[].is_accepted.
+    `limit`: the first N records of a search or a list. Same price, smaller answer.
+    `next`: not null while there is another page: the operation, options, fields and limit of the following
+    page, to send as they are; stop when you have enough.
+    `next_error`: only when there is more (`has_more`) but no `next`: why, and how to get the rest.
+parameters:
+  - name: operation
+    type: string
+    required: true
+    label:
+      en_US: Operation
+    human_description:
+      en_US: "The operation's id, source/resource/verb: google_maps/places/search."
+    llm_description: 'The operation''s id, source/resource/verb: "google_maps/reviews/list".'
+    form: llm
+  - name: options
+    type: string
+    required: true
+    label:
+      en_US: Options
+    human_description:
+      en_US: 'The operation''s options, a JSON object: {"query": "bakeries in Austin, TX"}.'
+    llm_description: >-
+      The operation's input, its options as a JSON object (get_operation lists them in `input`):
+      {"query": "bakeries in Austin, TX"}. For the next page, the answer's `next` options, as they are.
+    form: llm
+  - name: fields
+    type: string
+    required: false
+    label:
+      en_US: Fields
+    human_description:
+      en_US: "Only these record fields, by path, separated by commas: name,rating,address.full. Empty: every field."
+    llm_description: >-
+      Only these record fields, by path, separated by commas: "name,address.full" ("address.full" inside an
+      object, "reviews[].rating" or "reviews.rating" in each item of a list); object, id and position always
+      come. Left out: every field, which can be large.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    min: 1
+    max: 1000
+    label:
+      en_US: Limit
+    human_description:
+      en_US: "Only the first N records of the page (1 to 1000), for a search or a list; the call costs the same."
+    llm_description: "Only the first N records of the page (1 to 1000), for a search or a list; the call costs the same."
+    form: llm
+extra:
+  python:
+    source: tools/run_operation.py
