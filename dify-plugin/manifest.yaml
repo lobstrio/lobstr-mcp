@@ -1,0 +1,33 @@
+version: 0.1.0
+type: plugin
+author: lobstrio
+name: lobstr-io
+label:
+  en_US: lobstr.io
+description:
+  en_US: "Web data API for your AI agents: one call returns structured records from a website as JSON (places and their reviews, hotels, listings, products and their prices, posts and profiles), the same fields every time, at a fixed price a call."
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/lobstr-io.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-07T10:30:00Z
+privacy: PRIVACY.md
+repo: https://github.com/lobstrio/lobstr-mcp
+contact: contact@lobstr.io
+tags:
+  - search
+  - business
+verified: false

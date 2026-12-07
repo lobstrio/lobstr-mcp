@@ -1,0 +1,6 @@
+# Local only: the remote-debug key, the virtual environment, caches and packages.
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.difypkg

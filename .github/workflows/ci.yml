@@ -64,3 +64,47 @@ jobs:
           assert expected <= tools, tools
           print("tools ok:", sorted(tools))
           PY
+
+  # The Dify plugin: its manifest, its provider and its five tools load as Dify reads them, its version is the one
+  # its User-Agent says, and its two free tools answer from the live API.
+  dify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dify-plugin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: the manifest, the provider and the tools load
+        run: |
+          python - <<'PY'
+          import re, yaml
+          from dify_plugin.core.entities.plugin.setup import PluginConfiguration
+          from dify_plugin.entities.tool import ToolProviderConfiguration
+          manifest = PluginConfiguration(**yaml.safe_load(open("manifest.yaml")))
+          provider = ToolProviderConfiguration(**yaml.safe_load(open("provider/lobstr-io.yaml")))
+          names = [tool.identity.name for tool in provider.tools]
+          assert names == ["find_operations", "get_operation", "run_operation", "get_balance", "send_feedback"], names
+          version = re.search(r'VERSION = "([^"]+)"', open("tools/client.py").read()).group(1)
+          assert version == manifest.version == manifest.meta.version, (version, manifest.version, manifest.meta.version)
+          print("dify plugin ok:", manifest.version, names)
+          PY
+      - name: the free tools answer from the live API
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, ".")
+          from dify_plugin.entities.tool import ToolRuntime
+          from tools.find_operations import FindOperationsTool
+          from tools.get_operation import GetOperationTool
+          runtime = ToolRuntime(credentials={"lobstr_api_key": ""}, user_id=None, session_id=None)
+          found = next(FindOperationsTool(runtime=runtime, session=None)._invoke({"query": "reviews on google maps"}))
+          ids = [op["id"] for op in found.message.json_object["operations"]]
+          assert "google_maps/reviews/list" in ids, ids
+          contract = next(GetOperationTool(runtime=runtime, session=None)._invoke({"operation": "google_maps/reviews/list"}))
+          assert "place" in contract.message.json_object["input"]["properties"], contract.message.json_object
+          print("tools ok:", ids)
+          PY

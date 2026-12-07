@@ -1,0 +1,27 @@
+identity:
+  name: get_operation
+  author: lobstrio
+  label:
+    en_US: Get an operation
+description:
+  human:
+    en_US: "One operation's options, the fields of its records and its price. Free."
+  llm: >-
+    Read one operation's whole contract, by its id (source/resource/verb). Free: it reads and runs nothing.
+    Answers when to use it, its options (`input`, a JSON schema: their types, their defaults, those `required`),
+    every field of its records (`record_fields`, the paths `fields` takes: "seller (name, phones)" is
+    seller.name and seller.phones), its price per call and its pagination (`page_size`, the records a call
+    returns): what a first call needs, and what an error that names an option means.
+parameters:
+  - name: operation
+    type: string
+    required: true
+    label:
+      en_US: Operation
+    human_description:
+      en_US: "The operation's id, source/resource/verb: google_maps/reviews/list."
+    llm_description: 'The operation''s id, source/resource/verb: "google_maps/reviews/list".'
+    form: llm
+extra:
+  python:
+    source: tools/get_operation.py
