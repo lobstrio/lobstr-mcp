@@ -135,6 +135,10 @@ npx skills add lobstrio/lobstr-mcp
 
 In OpenClaw, from ClawHub: `openclaw skills install @lobstrio/lobstr-io`.
 
+## Dify
+
+The [lobstr.io plugin](https://marketplace.dify.ai/plugin/lobstrio/lobstr-io) on the Dify Marketplace gives a Dify agent the five tools, and runs any operation as a step of a workflow. In Dify, open **Marketplace**, search for lobstr.io and install it, then authorize it with your API key. Guide: [docs.lobstr.io/dify](https://docs.lobstr.io/dify?utm_source=lobstr-mcp&utm_medium=readme). Code: [dify-plugin](dify-plugin).
+
 ## For agents that read
 
 - [lobstr.io/llms.txt](https://www.lobstr.io/llms.txt): lobstr.io in one page, every operation with its price.
