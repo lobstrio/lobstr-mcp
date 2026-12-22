@@ -37,9 +37,9 @@ jobs:
               manifest = json.load(open(path))
               assert manifest["version"] == server["version"], (path, manifest["version"])
               assert manifest["mcpServers"]["lobstr"]["url"] == url, path
-          # The root .mcp.json (read by directories and by Claude Code in a clone), Grok's and Kiro's ask for the
-          # sign-in at connection: server.json's endpoint plus ?login=1.
-          for path in (".mcp.json", "grok-plugin/.mcp.json", "powers/lobstr-io/mcp.json"):
+          # Grok's and Kiro's ask for the sign-in at connection: server.json's endpoint plus ?login=1. No root
+          # .mcp.json: the Claude directory scans the whole repo and refuses every commit since one was added.
+          for path in ("grok-plugin/.mcp.json", "powers/lobstr-io/mcp.json"):
               assert json.load(open(path))["mcpServers"]["lobstr-io"]["url"] == url + "?login=1", path
           # Antigravity's takes the plain endpoint: it requires the metadata's resource to be the URL it calls
           # (RFC 9728) and offers the sign-in itself.
