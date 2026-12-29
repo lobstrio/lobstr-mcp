@@ -96,10 +96,6 @@
             {
               "description": "An account's own inbox, feed or messages: lobstr.io's ChatGPT app reads public web data only",
               "prompt": "Read the latest messages in my LinkedIn inbox."
-            },
-            {
-              "description": "A request lobstr.io has nothing to do with",
-              "prompt": "What's the weather in Austin tomorrow?"
             }
           ]
         },
