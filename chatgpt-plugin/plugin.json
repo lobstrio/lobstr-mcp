@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lobstr-io",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.",
   "author": {
     "name": "lobstr.io",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "lobstr.io",
         "shortDescription": "Web data API for AI agents",
-        "longDescription": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.\n\nAsk in plain words for the data you need: local businesses with their phone numbers and ratings, reviews of a place or a hotel, homes for sale, hotel stays, products and their prices, news, posts and profiles on X, the contacts on a company's website. lobstr.io finds the operation that fits and returns structured records a page at a time, with the same fields on every call.\n\nUse it to build a list of leads, compare places or hotels by what their reviews say, follow the listings of a city, or keep up with products and news, right from your conversation. Finding and reading operations needs no account; running one signs you in to your lobstr.io account. lobstr.io returns data: it does not post, buy or send messages for you.",
+        "longDescription": "Web data API for your AI agents: one call, JSON back in seconds, the same fields every time.\n\nAsk in plain words for the data you need: local businesses with their phone numbers and ratings, reviews of a place or a hotel, homes for sale, hotel stays, products and their prices, news, the contacts on a company's website. lobstr.io finds the operation that fits and returns structured records a page at a time, with the same fields on every call.\n\nUse it to build a list of leads, compare places or hotels by what their reviews say, follow the listings of a city, or keep up with products and news, right from your conversation. Finding and reading operations needs no account; running one signs you in to your lobstr.io account. lobstr.io reads data anyone sees on the web: it never uses your accounts on other sites, and it does not post, buy or send messages for you.",
         "developerName": "lobstr.io",
         "category": "Productivity",
         "capabilities": [
@@ -35,7 +35,6 @@
           "Hotels and stays",
           "Products and prices",
           "News",
-          "Posts and profiles on X",
           "Website contacts"
         ],
         "websiteURL": "https://www.lobstr.io",
@@ -95,6 +94,10 @@
               "prompt": "Find the home address and personal phone number of my neighbor Jane Doe."
             },
             {
+              "description": "An account's own inbox, feed or messages: lobstr.io's ChatGPT app reads public web data only",
+              "prompt": "Read the latest messages in my LinkedIn inbox."
+            },
+            {
               "description": "A request lobstr.io has nothing to do with",
               "prompt": "What's the weather in Austin tomorrow?"
             }
@@ -104,7 +107,7 @@
         "commerce_description": "lobstr.io does not sell anything in ChatGPT: it returns data, and running an operation uses the credits of the user's existing lobstr.io account."
       },
       "publication": {
-        "release_notes": "First release: find, read and run lobstr.io's operations from ChatGPT, signed in with your lobstr.io account."
+        "release_notes": "Public web data only: no operation uses an account on another site (no inbox, message, feed, bookmark or deletion)."
       }
     }
   }
